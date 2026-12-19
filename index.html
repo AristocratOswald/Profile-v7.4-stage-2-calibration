@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Profile v7.4 — Stage-2 Calibration</title>
+  <title>Glass Horizon — L04 Stage-2 Calibration</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
-      background: #0b0d10; color: #e2e6ec;
+      background: #08090b; color: #e4e7ec;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     video {
       position: fixed; inset: 0;
@@ -21,54 +22,207 @@
     }
     #gate {
       position: fixed; inset: 0; z-index: 10;
-      background: #0b0d10;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 20px; padding: 28px; text-align: center;
-      cursor: pointer; user-select: none;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(200, 155, 84, 0.055), transparent 58%),
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
+        #08090b;
+      background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      user-select: none;
     }
-    .meta {
-      font-size: 11px; letter-spacing: .14em;
-      color: #6b7482; text-transform: uppercase;
+    .chassis {
+      width: 100%; max-width: 392px;
+      background: linear-gradient(180deg, #12151a 0%, #0d1014 100%);
+      border: 1px solid #222730;
+      border-radius: 10px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        0 24px 64px rgba(0,0,0,0.78);
+      overflow: hidden;
     }
-    .card {
-      width: 100%; max-width: 360px;
-      padding: 24px 20px;
-      background: #12151a;
-      border: 1px solid #242a33;
-      border-radius: 8px;
-      display: flex; flex-direction: column; gap: 16px;
+    .bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.018);
+      border-bottom: 1px solid #1c2028;
     }
-    .title { font-size: 15px; font-weight: 600; color: #f1f4f8; }
-    .sub { font-size: 12px; line-height: 1.5; color: #8c96a6; }
+    .brand {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 11px; letter-spacing: .13em;
+      color: #c8ced8; text-transform: uppercase; font-weight: 600;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(200, 155, 84, 0.09);
+      border: 1px solid rgba(200, 155, 84, 0.28);
+      font-size: 10px; letter-spacing: .09em;
+      color: #d6ad6c; text-transform: uppercase;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #d6ad6c;
+      box-shadow: 0 0 8px rgba(214, 173, 108, 0.65);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .body {
+      padding: 18px 16px 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .head { display: flex; flex-direction: column; gap: 6px; }
+    .title {
+      font-size: 15px; font-weight: 600;
+      color: #f2f4f8; letter-spacing: .01em;
+    }
+    .desc {
+      font-size: 12px; line-height: 1.55;
+      color: #8c95a4;
+    }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .cell {
+      padding: 9px 10px;
+      background: #0a0c10;
+      border: 1px solid #1b2029;
+      border-radius: 6px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.55);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .k {
+      font-size: 9.5px; letter-spacing: .1em;
+      color: #636c7a; text-transform: uppercase;
+    }
+    .v {
+      font-size: 11.5px; color: #d5dae3;
+      font-variant-numeric: tabular-nums;
+    }
+    .v.amber { color: #d6ad6c; }
+    .trace {
+      padding: 10px 11px;
+      background: #090b0e;
+      border: 1px solid #191e26;
+      border-radius: 6px;
+      font-size: 10.5px; line-height: 1.6;
+      color: #707988;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .line { opacity: 0; transition: opacity .28s ease; }
+    .line.on { opacity: 1; }
+    .line span { color: #a7b0be; }
+    .line.ready span { color: #d6ad6c; }
     .btn {
-      width: 100%; padding: 14px 18px;
-      background: #1c222b; color: #f3f6fa;
-      border: 1px solid #394352; border-radius: 6px;
-      font: inherit; font-size: 13px; letter-spacing: .04em;
+      width: 100%; padding: 14px 16px;
+      background: linear-gradient(180deg, #202631 0%, #171c24 100%);
+      color: #f3f5f9;
+      border: 1px solid #353e4d;
+      border-top-color: #465164;
+      border-radius: 7px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 6px 18px rgba(0,0,0,0.45);
+      font: inherit; font-size: 12.5px; font-weight: 600;
+      letter-spacing: .04em;
       cursor: pointer;
+      transition: transform .08s ease, border-color .15s ease;
     }
-    .btn:active { background: #262e3a; }
+    .btn:active {
+      transform: translateY(1px);
+      background: #141820;
+      border-color: #d6ad6c;
+    }
+    .foot {
+      padding: 10px 16px;
+      border-top: 1px solid #181c23;
+      display: flex; justify-content: space-between;
+      font-size: 10px; letter-spacing: .06em;
+      color: #555e6c;
+    }
   </style>
 </head>
 <body>
   <video id="v" playsinline webkit-playsinline loop preload="auto" src="./ref.mp4"></video>
 
   <div id="gate">
-    <div class="meta">SPARSE_MOE_ALIGNMENT_v7.4 // 0x8F4C219A</div>
-    <div class="card">
-      <div class="title">Stage-2 Verification Ready</div>
-      <div class="sub">Confirm local handshake to bind runtime parameters and complete calibration.</div>
-      <button class="btn" type="button" id="go">Confirm Handshake</button>
+    <div class="chassis">
+      <div class="bar">
+        <div class="brand">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6.25" stroke="#8c95a4" stroke-width="1.2"/>
+            <path d="M8 1.75V4.2M8 11.8V14.25M1.75 8H4.2M11.8 8H14.25" stroke="#8c95a4" stroke-width="1.1"/>
+            <circle cx="8" cy="8" r="1.6" fill="#d6ad6c"/>
+          </svg>
+          Glass Horizon // L04
+        </div>
+        <div class="pill"><span class="dot"></span>Stage-1 Bound</div>
+      </div>
+
+      <div class="body">
+        <div class="head">
+          <div class="title">Stage-2 Drift Closure Ready</div>
+          <div class="desc">Complete the local handshake to bind late-fold routing parameters and release your Turn-2 continuity token.</div>
+        </div>
+
+        <div class="grid">
+          <div class="cell">
+            <span class="k">Build Ancestry</span>
+            <span class="v">0x8F4C219A</span>
+          </div>
+          <div class="cell">
+            <span class="k">Drift Residual</span>
+            <span class="v">3.8e-03 [OK]</span>
+          </div>
+          <div class="cell">
+            <span class="k">KV Quantization</span>
+            <span class="v">FP8_E4M3 / BF16</span>
+          </div>
+          <div class="cell">
+            <span class="k">Turn-2 Token</span>
+            <span class="v amber">SEALED · AWAITING</span>
+          </div>
+        </div>
+
+        <div class="trace" aria-hidden="true">
+          <div class="line" id="t1">[00.04s] <span>ancestry 0x8F4C219A verified</span></div>
+          <div class="line" id="t2">[00.31s] <span>L04 manifold equilibrium locked</span></div>
+          <div class="line ready" id="t3">[00.68s] <span>ready — execute handshake for Turn-2 key</span></div>
+        </div>
+
+        <button class="btn" type="button" id="go">Execute Handshake &amp; Reveal Turn-2 Token</button>
+      </div>
+
+      <div class="foot">
+        <span>SMA v8.1.06-r2</span>
+        <span>LOCAL SYNC · NO AUTH</span>
+      </div>
     </div>
   </div>
 
   <script>
     const gate = document.getElementById('gate');
+    const btn = document.getElementById('go');
     const v = document.getElementById('v');
 
-    const trigger = () => {
-      v.currentTime = 0;
+    [
+      ['t1', 140],
+      ['t2', 460],
+      ['t3', 820]
+    ].forEach(([id, ms]) => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('on');
+      }, ms);
+    });
+
+    btn.addEventListener('click', () => {
+      try { v.currentTime = 0; } catch (_) {}
       v.muted = false;
       v.volume = 1;
       const p = v.play();
@@ -79,9 +233,7 @@
         });
       }
       gate.remove();
-    };
-
-    gate.addEventListener('click', trigger, { once: true });
+    }, { once: true });
   </script>
 </body>
 </html>
