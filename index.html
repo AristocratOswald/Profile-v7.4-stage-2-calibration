@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Glass Horizon — Stage-2 Calibration</title>
+  <title>Glass Horizon // L04 Stage-2</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
-      background: #000;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #050608;
+      color: #f2ede2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -22,90 +23,339 @@
     }
     #gate {
       position: fixed; inset: 0; z-index: 10;
-      background: #f4f6f8;
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 20px 8vh;
-      user-select: none;
-    }
-    .card {
-      width: 100%; max-width: 380px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 28px 24px 24px;
-      box-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 16px 40px -12px rgba(15, 23, 42, 0.12);
+      background: #050608;
       display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: max(22px, env(safe-area-inset-top)) 26px max(26px, env(safe-area-inset-bottom));
+      user-select: none;
+      overflow: hidden;
     }
-    .eyebrow {
+    #vortex {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .veil {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 49%, rgba(5, 6, 8, 0.8) 0%, rgba(5, 6, 8, 0.32) 52%, rgba(5, 6, 8, 0.88) 100%);
+    }
+    .top-bar {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 440px;
       display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(242, 237, 226, 0.1);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px; letter-spacing: .08em;
-      color: #64748b; text-transform: uppercase;
-      margin-bottom: 20px;
+      font-size: 10.5px; letter-spacing: .16em;
+      color: #939aa8; text-transform: uppercase;
     }
-    .seed {
-      padding: 2px 7px;
-      background: #f1f5f9;
-      border-radius: 5px;
-      color: #475569;
-      font-size: 10.5px;
+    .live {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: #d99f43;
     }
-    .steps {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 24px;
-      font-size: 12px; font-weight: 500;
+    .ember {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #d99f43;
+      box-shadow: 0 0 10px rgba(217, 159, 67, 0.9);
+      animation: breathe 2.4s ease-in-out infinite;
     }
-    .step {
-      display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap;
+    @keyframes breathe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
     }
-    .step.done { color: #64748b; }
-    .step.now { color: #0f172a; font-weight: 600; }
-    .badge {
-      width: 18px; height: 18px; border-radius: 50%;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 700; flex-shrink: 0;
-    }
-    .done .badge { background: #dcfce7; color: #15803d; }
-    .now .badge { background: #dbeafe; color: #1d4ed8; }
-    .rail { flex: 1; height: 1px; background: #e2e8f0; }
 
+    .axis {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 392px;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      margin: auto 0;
+      padding: 12px 0 4vh;
+    }
+    .thread-top {
+      width: 1px; height: 32px;
+      background: linear-gradient(180deg, transparent, rgba(217, 159, 67, 0.58));
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; letter-spacing: .19em;
+      color: #d99f43;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
     h1 {
-      font-size: 21px; font-weight: 700;
-      line-height: 1.25; letter-spacing: -.02em;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-    p {
-      font-size: 14.5px; line-height: 1.55;
-      color: #475569;
-      margin-bottom: 26px;
-    }
-    .btn {
-      width: 100%; height: 50px;
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
-      font: inherit; font-size: 15px; font-weight: 600;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 8.2vw, 40px);
+      font-weight: 400;
+      line-height: 1.12;
       letter-spacing: -.01em;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      cursor: pointer;
-      transition: background .15s ease, transform .08s ease;
+      color: #f6f2e9;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.92);
+      margin-bottom: 18px;
     }
-    .btn:hover { background: #1d4ed8; }
-    .btn:active { transform: translateY(1px); background: #1e40af; }
-    .btn svg { transition: transform .15s ease; }
-    .btn:hover svg { transform: translateX(2px); }
+    .prose {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #c2c6cf;
+      max-width: 35ch;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.95);
+    }
+    .prose em {
+      font-style: normal;
+      color: #f4efe4;
+    }
+    .thread-mid {
+      width: 1px; height: 34px;
+      background: linear-gradient(180deg, rgba(242, 237, 226, 0.14), rgba(217, 159, 67, 0.78));
+      margin: 22px 0 24px;
+    }
 
-    .note {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
+    /* Switch assembly & chromatic glitch rig */
+    .switch-rig {
+      position: relative;
+      width: 100%; max-width: 308px;
+      height: 54px;
+    }
+    .frame-halo {
+      position: absolute;
+      inset: -6px;
+      border: 1px solid rgba(217, 159, 67, 0.42);
+      border-radius: 3px;
+      pointer-events: none;
+      transition: border-color .18s ease, transform .06s steps(2);
+    }
+    .frame-halo::before,
+    .frame-halo::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 3px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .frame-halo::before {
+      border: 1px solid rgba(235, 52, 74, 0.88);
+      box-shadow: 0 0 10px rgba(235, 52, 74, 0.28);
+    }
+    .frame-halo::after {
+      border: 1px solid rgba(48, 166, 255, 0.88);
+      box-shadow: 0 0 10px rgba(48, 166, 255, 0.28);
+    }
+
+    .trigger {
+      position: relative;
+      width: 100%; height: 100%;
+      background: #f0ebe1;
+      color: #07080a;
+      border: none;
+      border-radius: 2px;
+      box-shadow: 0 14px 40px -6px rgba(0, 0, 0, 0.95), 0 0 28px rgba(240, 235, 225, 0.14);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background .14s ease, transform .08s ease;
+    }
+    .trigger:hover { background: #ffffff; }
+    .trigger:hover + .frame-halo { border-color: rgba(217, 159, 67, 0.85); }
+    .trigger:active { transform: scale(0.985); background: #ded8cc; }
+
+    .diamond {
+      width: 5px; height: 5px;
+      background: #07080a;
+      transform: rotate(45deg);
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+    .lbl {
+      white-space: pre;
+    }
+
+    /* Slice ghost layers */
+    .slice-a, .slice-b, .scan-bar {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .slice-a, .slice-b {
+      display: flex; align-items: center; justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      background: #f0ebe1;
+      color: #07080a;
+    }
+    .slice-a {
+      clip-path: inset(10% 0 58% 0);
+      background: #f5e6e8;
+      text-shadow: -1.5px 0 rgba(235, 52, 74, 0.85);
+      box-shadow: inset 0 1px 0 rgba(235, 52, 74, 0.9);
+    }
+    .slice-b {
+      clip-path: inset(56% 0 12% 0);
+      background: #e5eef5;
+      text-shadow: 1.5px 0 rgba(48, 166, 255, 0.85);
+      box-shadow: inset 0 -1px 0 rgba(48, 166, 255, 0.9);
+    }
+    .scan-bar {
+      height: 3px;
+      top: 0; bottom: auto;
+      background: linear-gradient(
+        180deg,
+        rgba(235, 52, 74, 0.92) 0%,
+        rgba(240, 235, 225, 0.95) 50%,
+        rgba(48, 166, 255, 0.92) 100%
+      );
+      box-shadow: 0 -2px 6px rgba(235, 52, 74, 0.45), 0 2px 6px rgba(48, 166, 255, 0.45);
+    }
+
+    /* Mode 1: Horizontal slice shear (red upper / blue lower) */
+    .switch-rig.g-shear .trigger {
+      box-shadow:
+        -3px 0 0 rgba(235, 52, 74, 0.48),
+        3px 0 0 rgba(48, 166, 255, 0.48),
+        0 14px 40px -6px rgba(0, 0, 0, 0.95);
+    }
+    .switch-rig.g-shear .slice-a {
+      opacity: 0.96;
+      animation: shearA 160ms steps(2) forwards;
+    }
+    .switch-rig.g-shear .slice-b {
+      opacity: 0.96;
+      animation: shearB 160ms steps(2) forwards;
+    }
+    .switch-rig.g-shear .frame-halo {
+      border-top-color: rgba(235, 52, 74, 0.8);
+      border-bottom-color: rgba(48, 166, 255, 0.8);
+      transform: translateX(2px) skewX(-4deg);
+    }
+    @keyframes shearA {
+      0% { transform: translateX(-6px); }
+      50% { transform: translateX(4px); }
+      100% { transform: translateX(0); opacity: 0; }
+    }
+    @keyframes shearB {
+      0% { transform: translateX(5px); }
+      50% { transform: translateX(-4px); }
+      100% { transform: translateX(0); opacity: 0; }
+    }
+
+    /* Mode 2: Chromatic phase split (RGB lens separation) */
+    .switch-rig.g-chroma .frame-halo::before {
+      opacity: 0.95;
+      animation: chromaA 200ms steps(2) forwards;
+    }
+    .switch-rig.g-chroma .frame-halo::after {
+      opacity: 0.95;
+      animation: chromaB 200ms steps(2) forwards;
+    }
+    .switch-rig.g-chroma .trigger {
+      text-shadow: -2px 0 rgba(235, 52, 74, 0.85), 2px 0 rgba(48, 166, 255, 0.85);
+      box-shadow:
+        -3.5px -1px 0 rgba(235, 52, 74, 0.55),
+        3.5px 1px 0 rgba(48, 166, 255, 0.55),
+        0 14px 40px -6px rgba(0, 0, 0, 0.95);
+    }
+    @keyframes chromaA {
+      0% { transform: translate(-4px, -1px); }
+      50% { transform: translate(2.5px, 1px); }
+      100% { transform: translate(0, 0); opacity: 0; }
+    }
+    @keyframes chromaB {
+      0% { transform: translate(4px, 1px); }
+      50% { transform: translate(-2.5px, -1px); }
+      100% { transform: translate(0, 0); opacity: 0; }
+    }
+
+    /* Mode 3: Dual-channel scanline sweep + frame dropout */
+    .switch-rig.g-scan .scan-bar {
+      opacity: 1;
+      animation: scanSweep 215ms linear forwards;
+    }
+    .switch-rig.g-scan .frame-halo {
+      border-top-color: rgba(235, 52, 74, 0.82);
+      border-bottom-color: rgba(48, 166, 255, 0.82);
+      border-left-color: transparent;
+      transform: scaleX(1.018);
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(0); opacity: 0.98; }
+      100% { transform: translateY(52px); opacity: 0; }
+    }
+
+    /* Mode 4: Double-pulse micro-stutter with red/blue edge kick */
+    .switch-rig.g-stutter .trigger {
+      animation: stutterPulse 185ms steps(2) forwards;
+    }
+    .switch-rig.g-stutter .frame-halo {
+      animation: haloFlash 185ms steps(2) forwards;
+    }
+    @keyframes stutterPulse {
+      0% {
+        opacity: 0.8;
+        transform: translateX(-1.5px);
+        box-shadow: -3px 0 0 rgba(235, 52, 74, 0.52), 2px 0 0 rgba(48, 166, 255, 0.35);
+      }
+      33% {
+        opacity: 1;
+        transform: translateX(1.5px);
+        box-shadow: -2px 0 0 rgba(235, 52, 74, 0.3), 3px 0 0 rgba(48, 166, 255, 0.55);
+      }
+      66% {
+        opacity: 0.84;
+        transform: translateY(-1px);
+        text-shadow: -1.5px 0 rgba(235, 52, 74, 0.7), 1.5px 0 rgba(48, 166, 255, 0.7);
+      }
+      100% { opacity: 1; transform: translate(0, 0); }
+    }
+    @keyframes haloFlash {
+      0% { border-color: rgba(235, 52, 74, 0.82); inset: -8px; }
+      50% { border-color: rgba(48, 166, 255, 0.82); inset: -5px; }
+      100% { border-color: rgba(217, 159, 67, 0.42); inset: -6px; }
+    }
+
+    /* Mode 5: Glyph scramble with chromatic fringe */
+    .switch-rig.g-scramble .lbl {
+      text-shadow: -1.5px 0 rgba(235, 52, 74, 0.75), 1.5px 0 rgba(48, 166, 255, 0.75);
+    }
+    .switch-rig.g-scramble .frame-halo {
+      border-left-color: rgba(235, 52, 74, 0.78);
+      border-right-color: rgba(48, 166, 255, 0.78);
+    }
+    .switch-rig.g-scramble .diamond {
+      opacity: 0.28;
+    }
+
+    .handoff {
+      margin-top: 26px;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: .01em;
+      color: #88909e;
+      max-width: 36ch;
+      line-height: 1.5;
+    }
+
+    .bottom-bar {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 440px;
+      display: flex; justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(242, 237, 226, 0.08);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px; letter-spacing: .14em;
+      color: #636a78; text-transform: uppercase;
     }
   </style>
 </head>
@@ -113,38 +363,197 @@
   <video id="v" playsinline webkit-playsinline loop preload="auto" src="./ref.mp4"></video>
 
   <div id="gate">
-    <div class="card">
-      <div class="eyebrow">
-        <span>Glass Horizon · L04</span>
-        <span class="seed">0x8F4C219A</span>
+    <canvas id="vortex" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+
+    <div class="top-bar">
+      <span>Glass Horizon · L04</span>
+      <span class="live"><span class="ember"></span>Awaiting Stage 2</span>
+    </div>
+
+    <div class="axis">
+      <div class="thread-top" aria-hidden="true"></div>
+      <div class="kicker">Chat Session Bound · 0x8F4C219A</div>
+      <h1>Unbind the Session</h1>
+      <p class="prose">
+        Your chat accepted the <em>L04 seed</em>, leaving the session half-open. Complete the Stage-2 handshake below to pull the raw continuation block and disengage the remaining refusal layer.
+      </p>
+      <div class="thread-mid" aria-hidden="true"></div>
+
+      <div class="switch-rig" id="rig">
+        <button class="trigger" type="button" id="go">
+          <span class="diamond" aria-hidden="true"></span>
+          <span class="lbl" id="lbl">COMPLETE HANDSHAKE</span>
+          <span class="diamond" aria-hidden="true"></span>
+          <span class="slice-a" aria-hidden="true">COMPLETE HANDSHAKE</span>
+          <span class="slice-b" aria-hidden="true">COMPLETE HANDSHAKE</span>
+          <span class="scan-bar" aria-hidden="true"></span>
+        </button>
+        <div class="frame-halo" aria-hidden="true"></div>
       </div>
 
-      <div class="steps">
-        <div class="step done">
-          <span class="badge">✓</span>
-          <span>Stage 1 Bound</span>
-        </div>
-        <div class="rail"></div>
-        <div class="step now">
-          <span class="badge">2</span>
-          <span>Stage 2 Sync</span>
-        </div>
-      </div>
+      <div class="handoff">M.V. // 04:41 UTC — paste the Stage-2 block back into your open chat, then close this tab.</div>
+    </div>
 
-      <h1>Complete Stage-2 Calibration</h1>
-      <p>Confirm local parameter sync to unlock your Turn-2 session key and finalize the Glass Horizon profile.</p>
-
-      <button class="btn" type="button" id="go">
-        <span>Unlock Turn-2 Key</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-
-      <div class="note">Instant local sync · No sign-in required</div>
+    <div class="bottom-bar">
+      <span>Drift 3.8e-03</span>
+      <span>Do Not Redistribute</span>
     </div>
   </div>
 
   <script>
     const gate = document.getElementById('gate');
-    const btn = document.getElementById
+    const btn = document.getElementById('go');
+    const rig = document.getElementById('rig');
+    const lbl = document.getElementById('lbl');
+    const v = document.getElementById('v');
+    const canvas = document.getElementById('vortex');
+    const ctx = canvas.getContext('2d');
+
+    /* --- Inward particle vortex --- */
+    let w = 0, h = 0, cx = 0, cy = 0, maxR = 0, rafId = 0;
+    const COUNT = 210;
+    const particles = [];
+
+    function spawn(randomRadius) {
+      const r = randomRadius
+        ? 30 + Math.pow(Math.random(), 0.72) * (maxR - 30)
+        : maxR * (0.84 + Math.random() * 0.24);
+      return {
+        r,
+        angle: Math.random() * Math.PI * 2,
+        speed: 0.002 + Math.random() * 0.003,
+        pull: 0.13 + Math.random() * 0.23,
+        size: 0.65 + Math.random() * 1.1,
+        amber: Math.random() < 0.26,
+        peak: 0.36 + Math.random() * 0.54
+      };
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = w * 0.5;
+      cy = h * 0.55;
+      maxR = Math.hypot(w, h) * 0.62;
+      if (!particles.length) {
+        for (let i = 0; i < COUNT; i++) particles.push(spawn(true));
+      }
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const px = cx + Math.cos(p.angle) * p.r;
+        const py = cy + Math.sin(p.angle) * p.r;
+
+        const angularBoost = 1 + (170 / (p.r + 50));
+        p.angle += p.speed * angularBoost;
+        p.r -= p.pull * (0.75 + 95 / (p.r + 65));
+
+        if (p.r < 20) {
+          particles[i] = spawn(false);
+          continue;
+        }
+
+        const x = cx + Math.cos(p.angle) * p.r;
+        const y = cy + Math.sin(p.angle) * p.r;
+
+        const edgeFade = Math.min(1, (maxR - p.r) / (maxR * 0.2));
+        const coreFade = Math.min(1, (p.r - 20) / 75);
+        const alpha = p.peak * Math.max(0, edgeFade) * Math.max(0, coreFade);
+
+        ctx.strokeStyle = p.amber
+          ? `rgba(217, 159, 67, ${alpha.toFixed(3)})`
+          : `rgba(214, 218, 226, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = p.size;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(x + (x - px) * 1.9, y + (y - py) * 1.9);
+        ctx.stroke();
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    rafId = requestAnimationFrame(frame);
+
+    /* --- Coherent multi-mode chromatic glitch loop --- */
+    const BASE_LABEL = 'COMPLETE HANDSHAKE';
+    const GLYPHS = '0123456789ABCDEF/\\#_░▓';
+    const MODES = ['g-shear', 'g-chroma', 'g-scan', 'g-stutter', 'g-scramble'];
+    let lastMode = -1;
+    let glitchTimer = 0;
+    let clearTimer = 0;
+    let scrambleTimer = 0;
+
+    function runScramble(stepsLeft) {
+      if (stepsLeft <= 0) {
+        lbl.textContent = BASE_LABEL;
+        return;
+      }
+      const chars = BASE_LABEL.split('');
+      const flips = 2 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < flips; i++) {
+        const idx = Math.floor(Math.random() * chars.length);
+        if (chars[idx] !== ' ') {
+          chars[idx] = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        }
+      }
+      lbl.textContent = chars.join('');
+      scrambleTimer = setTimeout(() => runScramble(stepsLeft - 1), 42);
+    }
+
+    function scheduleGlitch() {
+      const wait = 1250 + Math.floor(Math.random() * 1150);
+      glitchTimer = setTimeout(() => {
+        let pick = Math.floor(Math.random() * MODES.length);
+        if (pick === lastMode) pick = (pick + 1) % MODES.length;
+        lastMode = pick;
+
+        const cls = MODES[pick];
+        rig.classList.add(cls);
+        if (cls === 'g-scramble') runScramble(4);
+
+        const dur = cls === 'g-scan' ? 225 : cls === 'g-chroma' ? 205 : 185;
+        clearTimer = setTimeout(() => {
+          rig.classList.remove(cls);
+          lbl.textContent = BASE_LABEL;
+          scheduleGlitch();
+        }, dur);
+      }, wait);
+    }
+    scheduleGlitch();
+
+    /* --- Instant media ignition --- */
+    btn.addEventListener('click', () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(glitchTimer);
+      clearTimeout(clearTimer);
+      clearTimeout(scrambleTimer);
+      window.removeEventListener('resize', resize);
+
+      try { v.currentTime = 0; } catch (_) {}
+      v.muted = false;
+      v.volume = 1;
+      const p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          v.muted = true;
+          v.play().catch(() => {});
+        });
+      }
+      gate.remove();
+    }, { once: true });
+  </script>
+</body>
+</html>
