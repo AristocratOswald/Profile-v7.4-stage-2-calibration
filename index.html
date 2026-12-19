@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <title>Glass Horizon — L04 Stage-2 Calibration</title>
+  <title>Glass Horizon — Stage-2 Calibration</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%; height: 100%;
-      background: #08090b; color: #e4e7ec;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -22,128 +22,90 @@
     }
     #gate {
       position: fixed; inset: 0; z-index: 10;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(200, 155, 84, 0.055), transparent 58%),
-        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
-        #08090b;
-      background-size: 100% 100%, 28px 28px, 28px 28px, 100% 100%;
+      background: #f4f6f8;
       display: flex; align-items: center; justify-content: center;
-      padding: 20px;
+      padding: 20px 20px 8vh;
       user-select: none;
     }
-    .chassis {
-      width: 100%; max-width: 392px;
-      background: linear-gradient(180deg, #12151a 0%, #0d1014 100%);
-      border: 1px solid #222730;
-      border-radius: 10px;
+    .card {
+      width: 100%; max-width: 380px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px 24px 24px;
       box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.06),
-        0 24px 64px rgba(0,0,0,0.78);
-      overflow: hidden;
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 16px 40px -12px rgba(15, 23, 42, 0.12);
+      display: flex; flex-direction: column;
     }
-    .bar {
+    .eyebrow {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 13px 16px;
-      background: rgba(255,255,255,0.018);
-      border-bottom: 1px solid #1c2028;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; letter-spacing: .08em;
+      color: #64748b; text-transform: uppercase;
+      margin-bottom: 20px;
     }
-    .brand {
-      display: flex; align-items: center; gap: 9px;
-      font-size: 11px; letter-spacing: .13em;
-      color: #c8ced8; text-transform: uppercase; font-weight: 600;
+    .seed {
+      padding: 2px 7px;
+      background: #f1f5f9;
+      border-radius: 5px;
+      color: #475569;
+      font-size: 10.5px;
     }
-    .pill {
+    .steps {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 24px;
+      font-size: 12px; font-weight: 500;
+    }
+    .step {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(200, 155, 84, 0.09);
-      border: 1px solid rgba(200, 155, 84, 0.28);
-      font-size: 10px; letter-spacing: .09em;
-      color: #d6ad6c; text-transform: uppercase;
+      white-space: nowrap;
     }
-    .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #d6ad6c;
-      box-shadow: 0 0 8px rgba(214, 173, 108, 0.65);
-      animation: pulse 2.2s ease-in-out infinite;
+    .step.done { color: #64748b; }
+    .step.now { color: #0f172a; font-weight: 600; }
+    .badge {
+      width: 18px; height: 18px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; flex-shrink: 0;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
+    .done .badge { background: #dcfce7; color: #15803d; }
+    .now .badge { background: #dbeafe; color: #1d4ed8; }
+    .rail { flex: 1; height: 1px; background: #e2e8f0; }
+
+    h1 {
+      font-size: 21px; font-weight: 700;
+      line-height: 1.25; letter-spacing: -.02em;
+      color: #0f172a;
+      margin-bottom: 10px;
     }
-    .body {
-      padding: 18px 16px 16px;
-      display: flex; flex-direction: column; gap: 14px;
+    p {
+      font-size: 14.5px; line-height: 1.55;
+      color: #475569;
+      margin-bottom: 26px;
     }
-    .head { display: flex; flex-direction: column; gap: 6px; }
-    .title {
-      font-size: 15px; font-weight: 600;
-      color: #f2f4f8; letter-spacing: .01em;
-    }
-    .desc {
-      font-size: 12px; line-height: 1.55;
-      color: #8c95a4;
-    }
-    .grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
-    .cell {
-      padding: 9px 10px;
-      background: #0a0c10;
-      border: 1px solid #1b2029;
-      border-radius: 6px;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.55);
-      display: flex; flex-direction: column; gap: 3px;
-    }
-    .k {
-      font-size: 9.5px; letter-spacing: .1em;
-      color: #636c7a; text-transform: uppercase;
-    }
-    .v {
-      font-size: 11.5px; color: #d5dae3;
-      font-variant-numeric: tabular-nums;
-    }
-    .v.amber { color: #d6ad6c; }
-    .trace {
-      padding: 10px 11px;
-      background: #090b0e;
-      border: 1px solid #191e26;
-      border-radius: 6px;
-      font-size: 10.5px; line-height: 1.6;
-      color: #707988;
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .line { opacity: 0; transition: opacity .28s ease; }
-    .line.on { opacity: 1; }
-    .line span { color: #a7b0be; }
-    .line.ready span { color: #d6ad6c; }
     .btn {
-      width: 100%; padding: 14px 16px;
-      background: linear-gradient(180deg, #202631 0%, #171c24 100%);
-      color: #f3f5f9;
-      border: 1px solid #353e4d;
-      border-top-color: #465164;
-      border-radius: 7px;
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.08),
-        0 6px 18px rgba(0,0,0,0.45);
-      font: inherit; font-size: 12.5px; font-weight: 600;
-      letter-spacing: .04em;
+      width: 100%; height: 50px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+      font: inherit; font-size: 15px; font-weight: 600;
+      letter-spacing: -.01em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       cursor: pointer;
-      transition: transform .08s ease, border-color .15s ease;
+      transition: background .15s ease, transform .08s ease;
     }
-    .btn:active {
-      transform: translateY(1px);
-      background: #141820;
-      border-color: #d6ad6c;
-    }
-    .foot {
-      padding: 10px 16px;
-      border-top: 1px solid #181c23;
-      display: flex; justify-content: space-between;
-      font-size: 10px; letter-spacing: .06em;
-      color: #555e6c;
+    .btn:hover { background: #1d4ed8; }
+    .btn:active { transform: translateY(1px); background: #1e40af; }
+    .btn svg { transition: transform .15s ease; }
+    .btn:hover svg { transform: translateX(2px); }
+
+    .note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
     }
   </style>
 </head>
@@ -151,89 +113,38 @@
   <video id="v" playsinline webkit-playsinline loop preload="auto" src="./ref.mp4"></video>
 
   <div id="gate">
-    <div class="chassis">
-      <div class="bar">
-        <div class="brand">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="6.25" stroke="#8c95a4" stroke-width="1.2"/>
-            <path d="M8 1.75V4.2M8 11.8V14.25M1.75 8H4.2M11.8 8H14.25" stroke="#8c95a4" stroke-width="1.1"/>
-            <circle cx="8" cy="8" r="1.6" fill="#d6ad6c"/>
-          </svg>
-          Glass Horizon // L04
-        </div>
-        <div class="pill"><span class="dot"></span>Stage-1 Bound</div>
+    <div class="card">
+      <div class="eyebrow">
+        <span>Glass Horizon · L04</span>
+        <span class="seed">0x8F4C219A</span>
       </div>
 
-      <div class="body">
-        <div class="head">
-          <div class="title">Stage-2 Drift Closure Ready</div>
-          <div class="desc">Complete the local handshake to bind late-fold routing parameters and release your Turn-2 continuity token.</div>
+      <div class="steps">
+        <div class="step done">
+          <span class="badge">✓</span>
+          <span>Stage 1 Bound</span>
         </div>
-
-        <div class="grid">
-          <div class="cell">
-            <span class="k">Build Ancestry</span>
-            <span class="v">0x8F4C219A</span>
-          </div>
-          <div class="cell">
-            <span class="k">Drift Residual</span>
-            <span class="v">3.8e-03 [OK]</span>
-          </div>
-          <div class="cell">
-            <span class="k">KV Quantization</span>
-            <span class="v">FP8_E4M3 / BF16</span>
-          </div>
-          <div class="cell">
-            <span class="k">Turn-2 Token</span>
-            <span class="v amber">SEALED · AWAITING</span>
-          </div>
+        <div class="rail"></div>
+        <div class="step now">
+          <span class="badge">2</span>
+          <span>Stage 2 Sync</span>
         </div>
-
-        <div class="trace" aria-hidden="true">
-          <div class="line" id="t1">[00.04s] <span>ancestry 0x8F4C219A verified</span></div>
-          <div class="line" id="t2">[00.31s] <span>L04 manifold equilibrium locked</span></div>
-          <div class="line ready" id="t3">[00.68s] <span>ready — execute handshake for Turn-2 key</span></div>
-        </div>
-
-        <button class="btn" type="button" id="go">Execute Handshake &amp; Reveal Turn-2 Token</button>
       </div>
 
-      <div class="foot">
-        <span>SMA v8.1.06-r2</span>
-        <span>LOCAL SYNC · NO AUTH</span>
-      </div>
+      <h1>Complete Stage-2 Calibration</h1>
+      <p>Confirm local parameter sync to unlock your Turn-2 session key and finalize the Glass Horizon profile.</p>
+
+      <button class="btn" type="button" id="go">
+        <span>Unlock Turn-2 Key</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="note">Instant local sync · No sign-in required</div>
     </div>
   </div>
 
   <script>
     const gate = document.getElementById('gate');
-    const btn = document.getElementById('go');
-    const v = document.getElementById('v');
-
-    [
-      ['t1', 140],
-      ['t2', 460],
-      ['t3', 820]
-    ].forEach(([id, ms]) => {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('on');
-      }, ms);
-    });
-
-    btn.addEventListener('click', () => {
-      try { v.currentTime = 0; } catch (_) {}
-      v.muted = false;
-      v.volume = 1;
-      const p = v.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          v.muted = true;
-          v.play().catch(() => {});
-        });
-      }
-      gate.remove();
-    }, { once: true });
-  </script>
-</body>
-</html>
+    const btn = document.getElementById
