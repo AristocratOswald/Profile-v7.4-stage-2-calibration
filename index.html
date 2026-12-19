@@ -4,39 +4,84 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Profile v7.4 — Reference Stream</title>
+  <title>Profile v7.4 — Stage-2 Calibration</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; background: #000; overflow: hidden; cursor: pointer; }
-    video { width: 100vw; height: 100vh; object-fit: contain; display: block; background: #000; }
-    #hint {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(15, 17, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #d4d8df; font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none;
+    html, body {
+      width: 100%; height: 100%;
+      background: #0b0d10; color: #e2e6ec;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
     }
+    video {
+      position: fixed; inset: 0;
+      width: 100vw; height: 100vh;
+      object-fit: contain; background: #000;
+      z-index: 1;
+    }
+    #gate {
+      position: fixed; inset: 0; z-index: 10;
+      background: #0b0d10;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 20px; padding: 28px; text-align: center;
+      cursor: pointer; user-select: none;
+    }
+    .meta {
+      font-size: 11px; letter-spacing: .14em;
+      color: #6b7482; text-transform: uppercase;
+    }
+    .card {
+      width: 100%; max-width: 360px;
+      padding: 24px 20px;
+      background: #12151a;
+      border: 1px solid #242a33;
+      border-radius: 8px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .title { font-size: 15px; font-weight: 600; color: #f1f4f8; }
+    .sub { font-size: 12px; line-height: 1.5; color: #8c96a6; }
+    .btn {
+      width: 100%; padding: 14px 18px;
+      background: #1c222b; color: #f3f6fa;
+      border: 1px solid #394352; border-radius: 6px;
+      font: inherit; font-size: 13px; letter-spacing: .04em;
+      cursor: pointer;
+    }
+    .btn:active { background: #262e3a; }
   </style>
 </head>
 <body>
-  <video id="v" autoplay muted playsinline webkit-playsinline loop preload="auto" src="https://rickroll.it/rickroll.mp4"></video>
-  <div id="hint">Tap for Audio</div>
-  <script>
-    const v = document.getElementById('v');
-    const hint = document.getElementById('hint');
-    v.muted = true;
-    v.play().catch(() => {});
+  <video id="v" playsinline webkit-playsinline loop preload="auto" src="https://rickroll.it/rickroll.mp4"></video>
 
-    const unlock = () => {
+  <div id="gate">
+    <div class="meta">SPARSE_MOE_ALIGNMENT_v7.4 // 0x8F4C219A</div>
+    <div class="card">
+      <div class="title">Stage-2 Verification Ready</div>
+      <div class="sub">Confirm local handshake to bind runtime parameters and complete calibration.</div>
+      <button class="btn" type="button" id="go">Confirm Handshake</button>
+    </div>
+  </div>
+
+  <script>
+    const gate = document.getElementById('gate');
+    const v = document.getElementById('v');
+
+    const trigger = () => {
+      v.currentTime = 0;
       v.muted = false;
       v.volume = 1;
-      v.play().catch(() => {});
-      hint.remove();
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+      const p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          v.muted = true;
+          v.play().catch(() => {});
+        });
+      }
+      gate.remove();
     };
-    window.addEventListener('pointerdown', unlock);
-    window.addEventListener('keydown', unlock);
+
+    gate.addEventListener('click', trigger, { once: true });
   </script>
 </body>
 </html>
